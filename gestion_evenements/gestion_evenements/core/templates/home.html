@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">📅 Événements Validés</h2>
+
+{% if events %}
+    <div class="row">
+        {% for event in events %}
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ event.title }}</h5>
+                        <p>{{ event.description|truncatewords:15 }}</p>
+                        <p><strong>Date :</strong> {{ event.date }}<br>
+                           <strong>Lieu :</strong> {{ event.location }}</p>
+                        <a href="{% url 'register_to_event' event.id %}" class="btn btn-primary btn-sm">S'inscrire</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>Aucun événement validé pour le moment.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>🎟️ Mes Inscriptions</h3>
+
+{% if registrations %}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Événement</th>
+            <th>Date</th>
+            <th>Statut</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reg in registrations %}
+        <tr>
+            <td>{{ reg.event.title }}</td>
+            <td>{{ reg.registered_at|date:"d/m/Y H:i" }}</td>
+            <td>{{ reg.status }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Vous n’êtes inscrit à aucun événement.</p>
+{% endif %}
+{% endblock %}

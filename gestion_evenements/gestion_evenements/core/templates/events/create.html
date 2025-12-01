@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>➕ Créer un événement</h3>
+<form method="post" class="card p-4 mt-3 shadow-sm">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Enregistrer</button>
+</form>
+{% endblock %}

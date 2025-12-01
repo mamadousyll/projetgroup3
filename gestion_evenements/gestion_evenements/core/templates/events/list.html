@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>📋 Liste des événements</h3>
+<a href="{% url 'event_create' %}" class="btn btn-primary btn-sm mb-3">+ Nouvel événement</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Date</th>
+            <th>Lieu</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for event in events %}
+        <tr>
+            <td>{{ event.title }}</td>
+            <td>{{ event.date }}</td>
+            <td>{{ event.location }}</td>
+            <td>{{ event.status }}</td>
+            <td>
+                <a href="{% url 'event_edit' event.id %}" class="btn btn-warning btn-sm">Modifier</a>
+                <a href="{% url 'event_delete' event.id %}" class="btn btn-danger btn-sm">Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

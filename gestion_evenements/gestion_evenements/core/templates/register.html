@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>📝 Créer un compte utilisateur</h3>
+
+<form method="post" class="card p-4 mt-3 shadow-sm">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">S'inscrire</button>
+</form>
+{% endblock %}
